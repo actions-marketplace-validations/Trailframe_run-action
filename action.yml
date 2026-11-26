@@ -1,0 +1,53 @@
+name: Trailframe Run
+description: Explore a saved Trailframe app in Trailframe's cloud and draft help articles with screenshots, from your workflow.
+author: Trailframe
+branding:
+  icon: book-open
+  color: blue
+
+inputs:
+  app-id:
+    description: The App ID from the app's page in Trailframe (app_…).
+    required: true
+  api-key:
+    description: A Trailframe API key from Settings → API keys. Store it as a secret.
+    required: true
+  api-url:
+    description: The Trailframe API.
+    required: false
+    default: https://api.trailframe.dev
+  wait:
+    description: Wait for the run to finish. false starts it and moves on.
+    required: false
+    default: 'true'
+  timeout-minutes:
+    description: How long to wait for the run before giving up.
+    required: false
+    default: '30'
+  fail-on:
+    description: >-
+      When to fail the step: failed (the run failed or was cancelled), partial (also
+      when it stopped early at a limit), needs-review (also when drafts were flagged),
+      or never.
+    required: false
+    default: failed
+  cancel-on-timeout:
+    description: Cancel the run in Trailframe if the wait times out or the workflow is cancelled.
+    required: false
+    default: 'true'
+
+outputs:
+  run-id:
+    description: The run's ID.
+  run-url:
+    description: The run's page in Trailframe.
+  state:
+    description: completed, partial, failed or cancelled (queued or running when not waiting).
+  articles:
+    description: Articles the run wrote.
+  flagged:
+    description: Articles flagged for review.
+
+runs:
+  using: node24
+  main: src/index.js
